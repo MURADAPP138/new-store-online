@@ -458,9 +458,12 @@
         if (data.error) { err.textContent = data.error; err.classList.remove('hidden'); return; }
         token = data.token;
         localStorage.setItem('admin_token', token);
-        document.getElementById('loginPage').classList.add('hidden');
-        document.getElementById('appLayout').classList.remove('hidden');
-      }).catch(() => { err.textContent = 'خطأ في الاتصال'; err.classList.remove('hidden'); });
+        var loginEl = document.getElementById('loginPage');
+        var layoutEl = document.getElementById('appLayout');
+        if (loginEl) loginEl.classList.add('hidden');
+        if (layoutEl) layoutEl.classList.remove('hidden');
+        showPage('dashboard');
+      }).catch(function(e) { err.textContent = 'خطأ في الاتصال. تأكد أن السيرفر يعمل.'; err.classList.remove('hidden'); });
     });
 
     document.getElementById('logoutBtn').addEventListener('click', function(e) {

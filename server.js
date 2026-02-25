@@ -318,10 +318,13 @@ app.use('/api/offers', offersRoutes);
 app.use('/api/upload', uploadRoutes);
 
 // لوحة التحكم (أدمن)
-app.use('/admin', express.static(path.join(__dirname, 'admin')));
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'admin', 'index.html'));
+});
 app.get('/admin/*', (req, res) => {
   res.sendFile(path.join(__dirname, 'admin', 'index.html'));
 });
+app.use('/admin', express.static(path.join(__dirname, 'admin')));
 
 // الصفحة الرئيسية للمتجر
 app.get('/', (req, res) => {

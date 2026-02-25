@@ -1,6 +1,7 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
+const bcrypt = require('bcryptjs');
 
 const dataDir = path.join(__dirname, 'data');
 try { fs.mkdirSync(dataDir, { recursive: true }); } catch (e) {}
@@ -72,6 +73,15 @@ try {
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
   `);
+} catch (e) {}
+
+// إنشاء مستخدم أدمن افتراضي إن لم يوجد (admin / admin123)
+try {
+  const existing = db.prepare('SELECT id FROM admins WHERE username = ?').get('admin');
+  if (!existing) {
+    const hash = bcrypt.hashSync('admin123', 10);
+    db.prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)').run('admin', hash);
+  }
 } catch (e) {}
 
 module.exports = db;
